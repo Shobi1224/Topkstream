@@ -1,0 +1,26 @@
+Dependencies: boost, module program-options
+
+Compile:
+mkdir build
+cd build
+cmake -CMAKE_BUILD_TYPE=Release ..
+make
+
+Run:
+./topkstream <algorithm> <algorithm-options>  --timings --statistics --preprocwindow 1000 <input-file> <k> <windowsize>
+
+Algorithm_in_paper   <algorithm>           <algorithm-options>
+Base                 topkstream           --bruteforce --skyband base
+SCase                topkstream           --bruteforce --skyband gen
+SWOOP                topkstream           --optorder --skyband opt
+SWOOP-SCase          topkstream           --optorder --skyband gen
+SWOOP-Sky            topkstream           --bruteforce --skyband opt
+SWOOP-noopt          topkstream           --skyband opt
+Static               topkstream_static
+
+Note on the preprocwindow option: Without this option, the whole input is read
+and parsed into memory before the algorithm is run. However, since this
+consumes a lot of memory, we ran the experiments with this option. For time
+measurements, smaller values are not recommended because we only measure the
+algorithm runtime, not the parsing time and frequent on-/off switches of the
+timer could make the runtime measurements less precise.
